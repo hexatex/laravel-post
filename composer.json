@@ -1,0 +1,70 @@
+{
+    "name": "hexatex/laravel-post",
+    "description": "This adds the ability to manage and serve blog posts in Laravel",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Cory Baumer",
+            "email": "cory.j.baumer@gmail.com",
+            "homepage": "https://github.com/hexatex"
+        }
+    ],
+    "homepage": "https://github.com/hexatex/laravel-post",
+    "keywords": [
+        "Laravel",
+        "LaravelPost"
+    ],
+    "require": {
+        "illuminate/support": "~9"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "~9.0",
+        "orchestra/testbench": "^7.30",
+        "nunomaduro/collision": "^6.2",
+        "brianium/paratest": "^6.10"
+    },
+    "autoload": {
+        "psr-4": {
+            "Hexatex\\LaravelPost\\": "src/",
+            "Hexatex\\LaravelService\\": "../laravel-service/src/",
+            "Hexatex\\PhpMisc\\": "../php-misc/src/",
+            "Hexatex\\LaravelUser\\": "../laravel-user/src/",
+            "Hexatex\\LaravelFiltered\\": "../laravel-filtered/src/",
+            "Hexatex\\LaravelValidation\\": "../laravel-validation/src/",
+            "Hexatex\\LaravelMisc\\": "../laravel-misc/src/"
+    }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Hexatex\\LaravelPost\\Tests\\": "tests",
+            "Hexatex\\LaravelPost\\Factories\\": "database/factories",
+            "Workbench\\App\\": "workbench/app/",
+            "Workbench\\Database\\Factories\\": "workbench/database/factories/",
+            "Workbench\\Database\\Seeders\\": "workbench/database/seeders/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Hexatex\\LaravelPost\\LaravelPostServiceProvider"
+            ],
+            "aliases": []
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "@clear",
+            "@prepare"
+        ],
+        "clear": "@php vendor/bin/testbench package:purge-skeleton --ansi",
+        "prepare": "@php vendor/bin/testbench package:discover --ansi",
+        "build": "@php vendor/bin/testbench workbench:build --ansi",
+        "serve": [
+            "@build",
+            "@php vendor/bin/testbench serve"
+        ],
+        "test": [
+            "@php vendor/bin/phpunit"
+        ]
+    }
+}
